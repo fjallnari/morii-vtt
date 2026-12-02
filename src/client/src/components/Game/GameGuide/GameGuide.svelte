@@ -13,7 +13,7 @@
 
     const guidePages = [
         {
-            name: 'MoriiVTT guide',
+            name: 'Codex guide',
             component: WelcomePage
         },
         {

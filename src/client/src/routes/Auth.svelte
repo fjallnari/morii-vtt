@@ -97,6 +97,7 @@
 <auth-main>
     <div class="auth-content">
         <div class="inner-auth-box">
+            <h1 class="app-title">Codex</h1>
             <h3>{loginActive ? "Login": "Sign up"}</h3>
             {#if !registerInProgress && !loginInProgress}
                 {#if loginActive}
@@ -127,12 +128,9 @@
                     </SimpleButton>
                 </div>
                 <div class="socials">
-                    <sendable on:click={ () => window.open("https://github.com/fjallnari/morii-vtt")} on:keyup={() => {}}>
+                    <sendable on:click={ () => window.open("https://github.com/GilbertJsin/codex")} on:keyup={() => {}}>
                         <Icon icon="mdi:github" /> 
                     </sendable>
-                    <sendable on:click={ () => window.open("https://discord.gg/MhKxwkRpEU")} on:keyup={() => {}}>
-                        <Icon icon="ic:baseline-discord" /> 
-                    </sendable>      
                 </div>
             {:else}
                 <LoadingCircle></LoadingCircle>
@@ -174,6 +172,15 @@
 		align-items: center;
         flex-direction: column;
         gap: 2.5em;
+    }
+
+    .app-title {
+        font-size: 5em;
+        font-weight: 400;
+        font-family: Quicksand;
+        text-align: center;
+        color: var(--clr-accent-light);
+        margin: 0;
     }
 
     h3 {

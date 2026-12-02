@@ -1,4 +1,4 @@
-export const CHAT_HELP = `#### Morii Chat Commands
+export const CHAT_HELP = `#### Codex Chat Commands
 
 **/help, /h** ~ display this help message
 

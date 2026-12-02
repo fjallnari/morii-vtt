@@ -6,8 +6,8 @@
 
     export let createCharacter: (characterTemplate?: {}) => Promise<void>;
     export let validateCharacter: ValidateFunction<unknown>;
-    export let CharacterConverter = undefined; // should be used for any non-morii .json imports
-    export let label: string = "Import from Morii JSON";
+    export let CharacterConverter = undefined; // should be used for any non-codex .json imports
+    export let label: string = "Import from Codex JSON";
     export let icon: string = "mdi:code-json";
 
     let fileInput: HTMLInputElement;

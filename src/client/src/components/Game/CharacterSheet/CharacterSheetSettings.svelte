@@ -47,7 +47,7 @@
 
     const exportToJSON = () => {
         const characterNoIDs = (({ _id, id, __order, playerID, ...other }) => other)(character);
-        downloadTextFile(JSON.stringify(characterNoIDs, null, 2), `${character.name ? toSnakeCase(character.name) : 'untitled'}_${toSnakeCase(character.system)}.morii.json`);
+        downloadTextFile(JSON.stringify(characterNoIDs, null, 2), `${character.name ? toSnakeCase(character.name) : 'untitled'}_${toSnakeCase(character.system)}.codex.json`);
     }
     
 

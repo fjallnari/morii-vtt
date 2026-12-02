@@ -3,7 +3,7 @@
 </script>
 
 <guide-page-content>
-    Welcome to the MoriiVTT game view guide.
+    Welcome to the Codex game view guide.
 </guide-page-content>
 
 <style>

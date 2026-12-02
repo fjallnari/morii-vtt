@@ -1,5 +1,5 @@
-# Morii VTT
-Morii is a web-based half-vtt (i.e. no maps) for playing TTRPGs. It currently supports D&D 5E, Cairn and Shadowdark.
+# Codex
+A self-hosted, LAN-only campaign, character-sheet and monster app (no maps) that we use alongside Torchlit, our map and fog-of-war app, for in-person D&D 5E games.
 
 ## Key Features
 - **Campaign Management** - Create, destroy and join campaigns, invite/kick players
@@ -9,30 +9,20 @@ Morii is a web-based half-vtt (i.e. no maps) for playing TTRPGs. It currently su
 - **Import/Export** - Import/export your characters into simple .json files or between campaigns.
 - **Language Module** - Transcribe message into a fantasy language (supports elvish, dwarvish and gnomish)
 
-### Systems
-
-#### D&D 5E
-- **Quick-Create** - Create your new character *blazingly fast* with 5E SRD Classes, Races, Spells and Equipment included *(I)*
-- **Roll20 Import** - Import your characters exported from roll20 using the [VTTES](https://github.com/justas-d/roll20-enhancement-suite) plugin. 
+### D&D 5E
+- **Quick-Create** - Create a new character quickly with 5E SRD Classes, Races, Spells and Equipment included *(I)*
+- **Roll20 Import** - Import characters exported from Roll20 using the [VTTES](https://github.com/justas-d/roll20-enhancement-suite) plugin.
 - **SRD Monsters** - As a GM, view, save, add and modify monsters in your campaigns (with all SRD monsters included)
 - **GM Overview** - Includes initiative tracker and simple ordered views of characters' armor class and passive perceptions
 
-#### Cairn
-- **Character Reroll** - Create new random character instantly, with as much rolling as you want. Also supports the Cairn optional gear packages.
-- **GM Overview** - Includes basic stats overview of all PCs and separate monsters view with all Cairn SRD monsters
+*(I)* As there are no subclasses/backgrounds under the OGL, these still have to be added manually.
 
-#### Shadowdark
-- **ShadowDarklings Import** - Import characters exported from the [ShadowDarklings creator](https://shadowdarklings.net/).
-- Character sheet is done and available, rest of the features are being worked on - see [issue](https://github.com/fjallnari/morii-vtt/issues/127).
----
-
-**With all that aside**, this project is still actively developed, and as such expect some rough edges here and there. If you have any issues, encounter bugs, want to contribute or have some general feedback etc., feel free to [start a new issue](https://github.com/fjallnari/morii-vtt/issues/new) or [reach out directly over Discord](https://discord.com/invite/MhKxwkRpEU).
-
-*(I)* As there are no subclasses/backgrounds under the OGL you will sadly still have to import these manually.
+### Other systems
+The code inherited from upstream also supports Cairn (character reroll, GM overview with Cairn SRD monsters) and Shadowdark (character sheet and ShadowDarklings import). We don't use them at the table.
 
 
 ## Dev Environment
-If you'd like to try Morii out on local/want to contribute, you will need the following variables in a `.env` file:
+You will need the following variables in a `.env` file in the repo root:
 ```
 MONGO_INITDB_DATABASE=morii
 MONGO_URL=mongodb://mongo/morii-mongo?readPreference=primary
@@ -40,22 +30,32 @@ MONGO_URL=mongodb://mongo/morii-mongo?readPreference=primary
 JWT_SECRET='anything can be here for dev' ~ you can also use something like "openssl rand -base64 12"
 JWT_REFRESH_SECRET='same as JWT_SECRET, should be different for prod'
 ```
-There is also a Docker dev setup which you can use so (Linux is recommended, WSL2 should work as well):
-- `./bin/start-dev.sh` ~ spins up a new docker container with separated client, server and MongoDB instances
-- `./bin/stop-dev.sh` ~ stops the container, you can also just Ctrl+C the running process, it calls this script to cleanly exit
+Optional: `PORT` (server port, defaults to `3000`), `DEV` (if set, the startup log prints a localhost URL) and `PINO_LOG_LEVEL` (defaults to `info`).
+
+### Docker
+There is a Docker dev setup (Linux recommended, WSL2 should work as well):
+- `./bin/start-dev.sh` ~ creates the needed Docker volumes and starts separate client, server and MongoDB containers via `docker-compose.dev.yml`
+- `./bin/stop-dev.sh` ~ stops the containers; you can also just Ctrl+C the running process, which calls this script to exit cleanly
 
 You might need to add the execution permission for both of these, like so: `chmod +x <script>`.
 
-You can also manually spin your own MongoDB localhost instance and run MoriiVTT like this (Node 18 recommended):
-1. Create local docker MongoDB container ~ `docker run -d -p 27017:27017 -v ~/mongodb_data:/data/db --name morii-mongo-local mongo:latest`.
-2. Modify the `MONGO_URL` variable in `.env` to be `mongodb://localhost:27017`.
-3. Run either the full stack with `yarn run-stack-dev` OR in two separate terminals: `yarn server-dev` on root and `yarn dev` in `src/client`.
+The server listens on port `3000` and the client dev server on `8080`.
+
+### Manual MongoDB
+You can also run your own local MongoDB instance and run Codex like this (Node 18 recommended):
+1. Create a local Docker MongoDB container ~ `docker run -d -p 27017:27017 -v ~/mongodb_data:/data/db --name morii-mongo-local mongo:latest`.
+2. Change the `MONGO_URL` variable in `.env` to `mongodb://localhost:27017`.
+3. Run either the full stack with `yarn run-stack-dev` OR in two separate terminals: `yarn server-dev` in the repo root and `yarn dev` in `src/client`.
+
+
+## Credits
+Codex is a fork of [morii-vtt](https://github.com/fjallnari/morii-vtt) by fjallnari, licensed under the MIT License. The original [LICENSE](LICENSE) and [Legal.md](Legal.md) are kept as-is.
 
 
 ## 📝 Licenses
 -   **Notice of Open Game Content:** This project uses *open game content* under the [Open Gaming License, Version 1.0a](Legal.md).
 -   **Designation of Open Game Content:** This project contains classes, races, spells, equipment and general rules contained in SRD5 under the aforementioned OGL license.
--   **Source Code:** The source code itself (typescript, svelte etc.) is licenced under the [MIT License](https://github.com/fjallnari/morii-vtt/blob/main/LICENSE).
+-   **Source Code:** The source code itself (typescript, svelte etc.) is licensed under the [MIT License](LICENSE).
 -   **Race Icons:** All 5E race icons were created by fjallnari using Midjourney.
 -   **Class Icons:** All 5E class icons were created by [Jime Mosqueda](https://www.artstation.com/jimemosqueda).
 -   **Fonts:** *Midjungards* (the elvish font) was made by [Robert Pfeffer](http://robert-pfeffer.net). *Moonrune* (the dwarvish & gnomish font) was made by Morten Bek.

@@ -24,8 +24,8 @@ The code inherited from upstream also supports Cairn (character reroll, GM overv
 ## Dev Environment
 You will need the following variables in a `.env` file in the repo root:
 ```
-MONGO_INITDB_DATABASE=morii
-MONGO_URL=mongodb://mongo/morii-mongo?readPreference=primary
+MONGO_INITDB_DATABASE=codex
+MONGO_URL=mongodb://mongo/codex?readPreference=primary
 
 JWT_SECRET='anything can be here for dev' ~ you can also use something like "openssl rand -base64 12"
 JWT_REFRESH_SECRET='same as JWT_SECRET, should be different for prod'
@@ -43,7 +43,7 @@ The server listens on port `3000` and the client dev server on `8080`.
 
 ### Manual MongoDB
 You can also run your own local MongoDB instance and run Codex like this (Node 18 recommended):
-1. Create a local Docker MongoDB container ~ `docker run -d -p 27017:27017 -v ~/mongodb_data:/data/db --name morii-mongo-local mongo:latest`.
+1. Create a local Docker MongoDB container ~ `docker run -d -p 27017:27017 -v ~/mongodb_data:/data/db --name codex-mongo-local mongo:latest`.
 2. Change the `MONGO_URL` variable in `.env` to `mongodb://localhost:27017`.
 3. Run either the full stack with `yarn run-stack-dev` OR in two separate terminals: `yarn server-dev` in the repo root and `yarn dev` in `src/client`.
 

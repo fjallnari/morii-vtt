@@ -1,5 +1,5 @@
 {
-  "name": "svelte-app",
+  "name": "codex-client",
   "version": "1.0.0",
   "private": true,
   "scripts": {

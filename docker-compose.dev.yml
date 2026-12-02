@@ -2,7 +2,7 @@ version: "3.8"
 
 services:
     server:
-        container_name: morii-server
+        container_name: codex-server
         tty: true
         image: node:18
         user: node
@@ -28,7 +28,7 @@ services:
         ports: 
             - "8080:8080"
             - "35729:35729"
-        container_name: morii-client
+        container_name: codex-client
         volumes:
             - .:/app
         restart: always
@@ -42,11 +42,11 @@ services:
             "
     mongo:
         image: mongo
-        container_name: morii-mongo
+        container_name: codex-mongo
         restart: unless-stopped
         env_file: .env
         volumes:
-            - morii-mongo:/data/db
+            - codex-mongo:/data/db
         ports:
             - "27017:27017"
         command: --quiet --logpath /dev/null # sweet silence
@@ -58,5 +58,5 @@ networks:
 volumes:
     node-18:
         external: true
-    morii-mongo:
+    codex-mongo:
         external: true

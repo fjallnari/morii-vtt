@@ -4,11 +4,11 @@ function create_volumes(){
     MY_UID=$1
     MY_GID=$2
     docker volume create node-18
-    docker volume create morii-mongo
-    docker volume create morii-client
+    docker volume create codex-mongo
+    docker volume create codex-client
     docker run --rm -it -v node-18:/node-18 busybox su -s /bin/sh -c "chown $MY_UID:$MY_GID /node-18"
-    docker run --rm -it -v morii-mongo:/morii-mongo busybox su -s /bin/sh -c "chown $MY_UID:$MY_GID /morii-mongo"
-    docker run --rm -it -v morii-client:/morii-client busybox su -s /bin/sh -c "chown $MY_UID:$MY_GID /morii-client"
+    docker run --rm -it -v codex-mongo:/codex-mongo busybox su -s /bin/sh -c "chown $MY_UID:$MY_GID /codex-mongo"
+    docker run --rm -it -v codex-client:/codex-client busybox su -s /bin/sh -c "chown $MY_UID:$MY_GID /codex-client"
 }
 
 function start_docker_compose(){

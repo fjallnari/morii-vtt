@@ -1,6 +1,7 @@
 import { Collection, Db, Document, FindCursor, FindOptions, IndexDescription, IndexInformationOptions, IndexSpecification, MongoClient, ObjectId, WithId } from "mongodb";
 import UserDB from "../interfaces/UserDB";
 import jwt from 'jsonwebtoken';
+import logger from "../logger";
 
 let _client: MongoClient;
 
@@ -135,6 +136,33 @@ export const fixMissingSystem = async() => {
     await charactersCollection.updateMany({'system': {$exists : false}}, {$set: {'system': 'D&D 5E'}});
 }
 
+// Backfills isAdmin on existing users and promotes the account whose _id is ADMIN_USER_ID.
+// The admin is picked by _id, not username, so nobody can claim admin by signing up with a name.
+// Safe to run on every startup: it never demotes anyone, and it logs errors instead of crashing the server.
+export const migrateAdminFlag = async() => {
+    try {
+        const usersCollection = <Collection<Document>> await getCollection('users');
+        await usersCollection.updateMany({'isAdmin': {$exists : false}}, {$set: {'isAdmin': false}});
+
+        const adminUserID = process.env.ADMIN_USER_ID;
+        if (!adminUserID) {
+            logger.info('ADMIN_USER_ID not set; skipping admin promotion');
+            return;
+        }
+        if (!ObjectId.isValid(adminUserID)) {
+            logger.warn(`admin migration: ADMIN_USER_ID '${adminUserID}' is not a valid ObjectId`);
+            return;
+        }
+
+        const result = await usersCollection.updateOne({ _id: new ObjectId(adminUserID) }, {$set: {'isAdmin': true}});
+        if (result.matchedCount === 0) {
+            logger.warn(`admin migration: user '${adminUserID}' not found`);
+        }
+    } catch (error) {
+        logger.error({ error }, 'admin migration failed');
+    }
+}
+
 export async function setUpDB() {
     await initConnection(<string>process.env.MONGO_URL);
     const db = await getDb(process.env.MONGO_INITDB_DATABASE);
@@ -143,6 +171,9 @@ export async function setUpDB() {
     await createCollectionIfNotExists("invites", db);
     await createCollectionIfNotExists("characters", db);
     await createCollectionIfNotExists("monsters", db);
+    // createCollectionIfNotExists only adds the index to a brand-new collection; this makes sure older DBs have it too
+    await db.collection("users").createIndex({ "username": 1 }, { unique: true });
+    await migrateAdminFlag();
     // await fixMissingMonstersArrays();
-    fixMissingSystem()
+    await fixMissingSystem();
 }

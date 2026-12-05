@@ -30,7 +30,8 @@ export default class SignUpController extends RouteController {
                     pfpColor: randomColor()
                 },
                 campaigns: [],
-                characters: []
+                characters: [],
+                isAdmin: false
             });
         }
         catch (error) {

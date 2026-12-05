@@ -30,7 +30,7 @@ MONGO_URL=mongodb://mongo/codex?readPreference=primary
 JWT_SECRET='anything can be here for dev' ~ you can also use something like "openssl rand -base64 12"
 JWT_REFRESH_SECRET='same as JWT_SECRET, should be different for prod'
 ```
-Optional: `PORT` (server port, defaults to `3000`), `DEV` (if set, the startup log prints a localhost URL) and `PINO_LOG_LEVEL` (defaults to `info`).
+Optional: `ADMIN_USER_ID` (the `_id` of the account the startup migration marks as admin; it never removes the flag from anyone), `PORT` (server port, defaults to `3000`), `DEV` (if set, the startup log prints a localhost URL) and `PINO_LOG_LEVEL` (defaults to `info`).
 
 ### Docker
 There is a Docker dev setup (Linux recommended, WSL2 should work as well):

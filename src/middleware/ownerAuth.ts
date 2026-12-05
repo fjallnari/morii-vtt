@@ -13,7 +13,7 @@ const verifyOwner = async (req: Request, res: Response, next: NextFunction) => {
         const campaignObj = <Campaign> await campaignsCollection.findOne({_id: new ObjectId(campaignID)});
 
         if (userID?.toString() !== campaignObj.owner.toString()) {
-            logger.warn({ req, userID, status: 401 }, `User '${userID}' attempted owner action`);
+            logger.warn({ method: req.method, url: req.originalUrl, userID, status: 401 }, `User '${userID}' attempted owner action`);
             return res.status(401).send("Owner access is needed for this action.");
         }
 

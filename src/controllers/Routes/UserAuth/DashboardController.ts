@@ -20,6 +20,7 @@ export default class DashboardController extends RouteController {
                     _id: user._id?.toString(), 
                     username: user.username, 
                     settings: user.settings, 
+                    isAdmin: !!user.isAdmin,
                     campaigns: campaignsInfo 
                 }
             });

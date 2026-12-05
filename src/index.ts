@@ -6,6 +6,7 @@ import { getCollection, setUpDB } from './db/Mongo';
 import routes from './routes/Routes';
 import userRoutes from './routes/UserRoutes';
 import ownerRoutes from './routes/OwnerRoutes';
+import adminRoutes from './routes/AdminRoutes';
 import cookieParser from 'cookie-parser';
 import SocketsController from "./controllers/SocketsIO/SocketsController";
 import logger from './logger';
@@ -72,6 +73,7 @@ const main = async () => {
     app.use('/', routes);
     app.use('/', userRoutes);
     app.use('/', ownerRoutes);
+    app.use('/', adminRoutes);
 
     app.use((err: any, req: any, res:any, next:any) => {
         res.status(err.status || 500);
